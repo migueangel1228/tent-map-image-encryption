@@ -1,0 +1,402 @@
+\documentclass[12pt]{extarticle}
+
+% =========================================================================
+% PÓSTER ACADÉMICO A1 VERTICAL (59.4 cm x 84.1 cm)
+% Pontificia Universidad Javeriana Cali - Computación Científica
+% Compilable directamente con pdflatex / lualatex en cualquier entorno
+% =========================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a1paper,portrait,top=1.2cm,bottom=1.2cm,left=1.6cm,right=1.6cm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{graphicx}
+\graphicspath{{./}{../figures/}{figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\renewcommand{\refname}{\vspace{-0.85cm}}
+
+% --- Paleta Institucional Pontificia Universidad Javeriana Cali ---
+\definecolor{JavBlue}{RGB}{0, 45, 114}         % Azul institucional PUJ
+\definecolor{JavDarkBlue}{RGB}{0, 28, 75}      % Azul profundo encabezado
+\definecolor{JavLightBlue}{RGB}{236, 243, 252} % Fondo suave de tarjetas
+\definecolor{JavGold}{RGB}{205, 155, 29}       % Dorado / Amarillo institucional
+\definecolor{JavGoldLight}{RGB}{254, 249, 231} % Fondo suave de llamado dorado
+\definecolor{DarkSlate}{RGB}{25, 35, 50}       % Texto principal de alto contraste
+\definecolor{AccentRed}{RGB}{175, 25, 25}      % Bloque de alerta / Avalancha
+\definecolor{AlertBg}{RGB}{253, 242, 242}      % Fondo suave alerta
+\definecolor{PageBg}{RGB}{242, 246, 251}       % Fondo general del lienzo A1
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=JavBlue,
+    citecolor=JavBlue,
+    urlcolor=JavBlue
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.30em}
+\setlength{\fboxsep}{0pt}
+\setlength{\fboxrule}{1.8pt}
+
+% --- Escalado tipográfico para formato Póster A1 ---
+\newcommand{\PosterTitleFont}{\fontsize{36}{43}\selectfont\bfseries}
+\newcommand{\PosterSubTitleFont}{\fontsize{24}{30}\selectfont\bfseries}
+\newcommand{\PosterAuthorFont}{\fontsize{20.5}{25}\selectfont\bfseries}
+\newcommand{\PosterInstFont}{\fontsize{16.5}{21}\selectfont}
+\newcommand{\SectionTitleFont}{\fontsize{20}{25}\selectfont\bfseries}
+\newcommand{\SubSecFont}{\fontsize{16}{20.5}\selectfont\bfseries}
+\newcommand{\BodyFont}{\fontsize{14.8}{20}\selectfont}
+\newcommand{\SmallFont}{\fontsize{13.5}{18}\selectfont}
+\newcommand{\TinyFont}{\fontsize{12.5}{16.5}\selectfont}
+\newcommand{\KPIBigFont}{\fontsize{25}{29}\selectfont\bfseries}
+\newcommand{\KPILabelFont}{\fontsize{13.5}{17}\selectfont}
+
+% --- Macro para Bloques Académicos del Póster (Barra 100% ancho) ---
+\newcommand{\posterblock}[3]{%
+    \noindent\fcolorbox{JavBlue}{white}{%
+        \begin{minipage}{\dimexpr\linewidth-2\fboxrule\relax}
+            \colorbox{JavBlue}{%
+                \parbox{\linewidth}{%
+                    \vspace{0.36cm}\hspace*{0.75cm}{\SectionTitleFont\color{white}#1}\vspace{0.36cm}%
+                }%
+            }\par
+            \colorbox{JavGold}{\parbox{\linewidth}{\vspace{0.08cm}}}\par
+            \vspace{0.30cm}%
+            \hspace*{0.75cm}\begin{minipage}{\dimexpr\linewidth-1.5cm\relax}
+                \BodyFont\color{DarkSlate}\justifying
+                #2
+            \end{minipage}%
+            \vspace{#3}%
+        \end{minipage}%
+    }\par\vspace{0.38cm}%
+}
+
+% --- Macro para Bloque Destacado (Resultados Críticos / Avalancha) ---
+\newcommand{\posteralertblock}[3]{%
+    \noindent\fcolorbox{AccentRed}{white}{%
+        \begin{minipage}{\dimexpr\linewidth-2\fboxrule\relax}
+            \colorbox{AccentRed}{%
+                \parbox{\linewidth}{%
+                    \vspace{0.36cm}\hspace*{0.75cm}{\SectionTitleFont\color{white}#1}\vspace{0.36cm}%
+                }%
+            }\par
+            \colorbox{JavGold}{\parbox{\linewidth}{\vspace{0.08cm}}}\par
+            \vspace{0.30cm}%
+            \hspace*{0.75cm}\begin{minipage}{\dimexpr\linewidth-1.5cm\relax}
+                \BodyFont\color{DarkSlate}\justifying
+                #2
+            \end{minipage}%
+            \vspace{#3}%
+        \end{minipage}%
+    }\par\vspace{0.38cm}%
+}
+
+% --- Macro para Tarjeta KPI Superior (3 tarjetas) ---
+\newcommand{\kpicard}[4]{%
+    \fcolorbox{#1}{white}{%
+        \begin{minipage}[t][3.15cm][c]{\dimexpr0.32\textwidth-2\fboxrule\relax}
+            \centering
+            \colorbox{#1}{\parbox{\linewidth}{\vspace{0.15cm}\centering{\KPILabelFont\bfseries\color{white}#2}\vspace{0.15cm}}}\par
+            \vspace{0.26cm}
+            {\KPIBigFont\color{#1}#3}\\[0.14cm]
+            {\SmallFont\color{DarkSlate}#4}
+        \end{minipage}%
+    }%
+}
+
+\begin{document}
+\pagecolor{PageBg}
+
+% =========================================================================
+% 1. ENCABEZADO INSTITUCIONAL JAVERIANA CALI
+% =========================================================================
+\noindent\colorbox{JavBlue}{%
+    \begin{minipage}{\textwidth}
+        \vspace{0.55cm}
+        \hspace*{0.7cm}%
+        % --- Columna Izquierda: Escudo Oficial Javeriana Cali ---
+        \begin{minipage}[c]{0.175\textwidth}
+            \centering
+            \IfFileExists{logo_javeriana.png}{%
+                \includegraphics[width=0.98\linewidth]{logo_javeriana.png}%
+            }{%
+                {\PosterTitleFont\color{white}IHS --- PUJ CALI}%
+            }%
+        \end{minipage}%
+        \hfill
+        % --- Columna Central: Título y Autores ---
+        \begin{minipage}[c]{0.64\textwidth}
+            \centering
+            {\PosterInstFont\color{JavGold}\textbf{PONTIFICIA UNIVERSIDAD JAVERIANA CALI \quad$\bullet$\quad FACULTAD DE INGENIERÍA Y CIENCIAS}}\\[0.22cm]
+            {\PosterTitleFont\color{white}Cifrado Caótico de Imágenes Digitales}\\[0.18cm]
+            {\PosterSubTitleFont\color{white}y Diagnóstico Numérico del Caos en el Mapa de Tienda (Amin et al., 2010)}\\[0.32cm]
+            {\PosterAuthorFont\color{JavGold}Autor: Miguel Ángel Padilla Rosero \quad\textbar\quad Docente Evaluador: Prof. Juan Fernando Paz}\\[0.18cm]
+            {\PosterInstFont\color{white}Programa de Ingeniería de Sistemas y Computación --- Curso: Computación Científica --- 2026}
+        \end{minipage}%
+        \hfill
+        % --- Columna Derecha: Ficha de Reproducibilidad y GitHub ---
+        \begin{minipage}[c]{0.145\textwidth}
+            \centering
+            \setlength{\fboxrule}{1.8pt}%
+            \fcolorbox{JavGold}{JavDarkBlue}{%
+                \begin{minipage}[c][5.1cm][c]{0.94\linewidth}
+                    \centering
+                    {\SmallFont\color{JavGold}\bfseries CÓDIGO REPRODUCIBLE}\\[0.14cm]
+                    {\TinyFont\color{white}\textbf{Python 3.13 + NumPy + Pillow}}\\[0.08cm]
+                    
+                    \colorbox{JavGold}{\parbox{0.84\linewidth}{\vspace{0.04cm}}}\\[0.18cm]
+                    {\TinyFont\color{JavGold}\bfseries Repositorio GitHub:}\\[0.08cm]
+                    {\TinyFont\color{white}\texttt{github.com/migueangel1228/}\\[-0.04cm]
+                    \texttt{Proyecto-Computaci-n-}\\[-0.04cm]
+                    \texttt{Cientifica}}
+                \end{minipage}%
+            }%
+        \end{minipage}%
+        \hspace*{0.7cm}
+        \vspace{0.55cm}
+    \end{minipage}%
+}\par
+\noindent\colorbox{JavGold}{\parbox{\textwidth}{\vspace{0.18cm}}}\par
+\vspace{0.5cm}
+
+% =========================================================================
+% 2. FRANJA DE INDICADORES CLAVE (RESUMEN EJECUTIVO)
+% =========================================================================
+\noindent
+\kpicard{JavBlue}{EXACTITUD NUMÉRICA ($\lambda$)}{$1.09 \times 10^{-13}$}{Error absoluto $|\lambda_{\text{num}} - \ln(2)|$ ($N=10^4$)}\hfill
+\kpicard{JavBlue}{FIDELIDAD DESCIFRADO}{$\text{MSE} = 0.000000$}{Recuperación reversible bit a bit (100\%)}\hfill
+\kpicard{AccentRed}{SENSIBILIDAD ($\Delta x_0 = 10^{-14}$)}{$\text{NPCR} = 99.6414\%$}{$\text{UACI} = 33.4572\%$ (Cercano al ideal, Wu et al.)}
+
+\vspace{0.35cm}
+
+% =========================================================================
+% 3. CUERPO CENTRAL EN DOS COLUMNAS ALINEADAS AL TOPE (\vspace{0pt})
+% =========================================================================
+\noindent
+\begin{minipage}[t]{0.488\textwidth}
+\vspace{0pt}
+
+    % ---------------------------------------------------------------------
+    % BLOQUE 1: PROBLEMA, OBJETIVOS Y CONEXIÓN CON COMPUTACIÓN CIENTÍFICA
+    % ---------------------------------------------------------------------
+    \posterblock{1. Formulación del Problema y Conexión con Computación Científica}{%
+        Los cifradores convencionales de bloque (AES, DES) resultan poco prácticos sobre imágenes digitales debido a su alta redundancia e intensa correlación espacial entre píxeles adyacentes \cite{zhang2023}. Este proyecto \textbf{implementa y valida en Python el diagnóstico numérico del caos en el Mapa de Tienda mediante el Coeficiente de Lyapunov ($\lambda$)}, aplicando esta dinámica al cifrado simétrico 1D de imágenes \cite{amin2010} y evaluando su fidelidad y sensibilidad \cite{wu2011}.
+
+        \vspace{0.22cm}
+        \noindent\colorbox{JavLightBlue}{%
+            \parbox{\linewidth}{%
+                \vspace{0.24cm}\hspace*{0.4cm}%
+                \begin{minipage}{\dimexpr\linewidth-0.8cm\relax}
+                    {\SubSecFont\color{JavBlue}Articulación con los Fundamentos de Computación Científica:}\\[0.14cm]
+                    \SmallFont
+                    $\bullet$ \textbf{Relación con Iteración de Punto Fijo ($x_{n+1}=g(x_n)$):} En punto fijo se busca \textbf{convergencia} ($|g'(x)|<1$). En caos se aprovecha el régimen opuesto: \textbf{divergencia} ($|f'(x)|>1$), haciendo que diferencias mínimas crezcan rápidamente.\\[0.12cm]
+                    $\bullet$ \textbf{Estabilización de la Órbita:} Se descartan las primeras $N_{\text{trans}}=500$ iteraciones para asegurar que el sistema opere ya dentro de su comportamiento caótico estable.
+                \end{minipage}%
+                \vspace{0.24cm}%
+            }%
+        }
+    }{0.30cm}
+
+    % ---------------------------------------------------------------------
+    % BLOQUE 2: MODELADO MATEMÁTICO Y VALIDACIÓN DE LYAPUNOV
+    % ---------------------------------------------------------------------
+    \posterblock{2. Modelado Matemático y Validación del Coeficiente de Lyapunov}{%
+        Dada la recurrencia $x_{n+1} = f(x_n)$, dos órbitas con separación inicial $\delta_0$ divergen como $|\delta_N| \approx |\delta_0|e^{\lambda N}$, donde el \textbf{Coeficiente de Lyapunov} se define como:
+        \[
+            \lambda = \lim_{N \to \infty} \frac{1}{N} \sum_{i=0}^{N-1} \ln |f'(x_i)| \qquad (\lambda > 0 \implies \text{Caos Determinista})
+        \]
+        Para el \textbf{Mapa de Tienda (\textit{Tent Map})} definido a trozos sobre $[0,1]$:
+        \[
+            f(x) = \begin{cases} p\,x, & 0 \le x < 0.5 \\ p\,(1-x), & 0.5 \le x \le 1 \end{cases} \implies |f'(x)| = p \quad (\forall x \neq 0.5) \implies \boxed{\lambda(p) = \ln(p)}
+        \]
+
+        \vspace{0.12cm}
+        \begin{center}
+            \includegraphics[width=0.78\linewidth]{tent_lyapunov.png}\\[0.1cm]
+            {\SmallFont\textbf{Figura 1.} Barrido paramétrico del Coeficiente de Lyapunov $\lambda(p) = \ln(p)$: concordancia exacta entre la solución analítica y el cálculo numérico ($500$ valores de $p \in [0.05, 2.0]$).}
+        \end{center}
+    }{0.30cm}
+
+    % ---------------------------------------------------------------------
+    % BLOQUE 3: SUPERIORIDAD FRENTE AL MAPA LOGÍSTICO Y BIFURCACIÓN
+    % ---------------------------------------------------------------------
+    \posterblock{3. Bifurcación y Superioridad frente al Mapa Logístico}{%
+        El Mapa Logístico ($x_{n+1} = rx_n(1-x_n)$) presenta \textbf{múltiples ventanas periódicas} dentro de su zona caótica \cite{may1976}, donde $\lambda$ cae por debajo de cero y el comportamiento vuelve a ser cíclico y predecible. En contraste, el Mapa de Tienda carece de ventanas periódicas para todo $p > 1$:
+        \begin{itemize}\itemsep0.1em
+            \item $\mathbf{p \le 1.0}$: Sin caos ($\lambda \le 0$), el sistema converge.
+            \item $\mathbf{1.0 < p < 2.0}$: Caos parcial.
+            \item $\mathbf{p = 2.0}$: \textbf{Caos total} en todo el intervalo $[0,1]$ ($\lambda = \ln 2 \approx 0.6931$).
+        \end{itemize}
+
+        \vspace{0.14cm}
+        \begin{center}
+            \includegraphics[width=0.82\linewidth]{bifurcation_comparison_logistic_vs_tent.png}\\[0.08cm]
+            {\SmallFont\textbf{Figura 2.} Comparación de diagramas de bifurcación: ventanas periódicas en el Mapa Logístico vs. ausencia de ventanas en el Mapa de Tienda ($p > 1$).}
+        \end{center}
+
+        \vspace{0.12cm}
+        \begin{center}
+            \includegraphics[width=0.82\linewidth]{lyapunov_comparison_logistic_vs_tent.png}\\[0.08cm]
+            {\SmallFont\textbf{Figura 3.} Comparación de $\lambda$: caídas periódicas ($\lambda < 0$) en el Mapa Logístico vs. crecimiento continuo $\ln(p)$ en el Mapa de Tienda.}
+        \end{center}
+    }{0.32cm}
+
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.488\textwidth}
+\vspace{0pt}
+
+    % ---------------------------------------------------------------------
+    % BLOQUE 4: ARQUITECTURA DEL CRIPTOSISTEMA 1D (AMIN ET AL., 2010)
+    % ---------------------------------------------------------------------
+    \posterblock{4. Arquitectura del Criptosistema Caótico 1D (Amin et al., 2010)}{%
+        Dada una imagen en escala de grises $I$ de $M \times N$ píxeles aplanada al vector $P$ de longitud $L = M \cdot N$, y la clave secreta $(x_0 = 0.38472910542381,\; p = 2.0,\; \text{IV} = 105)$:
+
+        \vspace{0.2cm}
+        \noindent
+        \colorbox{JavLightBlue}{%
+            \parbox{\dimexpr0.24\linewidth\relax}{%
+                \vspace{0.22cm}\centering
+                {\SubSecFont\color{JavBlue}1. Keystream}\\[0.1cm]
+                {\TinyFont Descarte $N_{\text{trans}}=500$.\\Iteración $X=\{x_i\}_{i=0}^{L-1}$.\\Convierte cada decimal $x_i \in [0,1]$ a entero $S_i$ entre $0$ y $255$.}
+                \vspace{0.22cm}%
+            }%
+        }\hfill
+        \colorbox{JavLightBlue}{%
+            \parbox{\dimexpr0.24\linewidth\relax}{%
+                \vspace{0.22cm}\centering
+                {\SubSecFont\color{JavBlue}2. Permutación}\\[0.1cm]
+                {\TinyFont Reordenamiento de píxeles según $X$ para dispersar la imagen:\\$P'_i = P[\mathbf{perm}[i]]$}
+                \vspace{0.22cm}%
+            }%
+        }\hfill
+        \colorbox{JavLightBlue}{%
+            \parbox{\dimexpr0.24\linewidth\relax}{%
+                \vspace{0.22cm}\centering
+                {\SubSecFont\color{JavBlue}3. Difusión XOR}\\[0.1cm]
+                {\TinyFont Cambio de valor con XOR usando la secuencia y el píxel anterior:\\$C_i = P'_i \oplus S_i \oplus C_{i-1}$\\con semilla $C_{-1}=\text{IV}=105$.}
+                \vspace{0.22cm}%
+            }%
+        }\hfill
+        \colorbox{JavGoldLight}{%
+            \parbox{\dimexpr0.24\linewidth\relax}{%
+                \vspace{0.22cm}\centering
+                {\SubSecFont\color{JavBlue}4. Descifrado}\\[0.1cm]
+                {\TinyFont Inversión del XOR:\\$P'_i = C_i \oplus S_i \oplus C_{i-1}$\\Retorno de cada píxel a su posición original:\\$P[\mathbf{perm}[i]] = P'_i$}
+                \vspace{0.22cm}%
+            }%
+        }
+
+        \vspace{0.28cm}
+        \textbf{Demostración Experimental sobre Imagen Estándar ($256 \times 256$ píxeles, $L = 65\,536$):}
+        \vspace{0.15cm}
+        \begin{center}
+            \includegraphics[width=0.99\linewidth]{encryption_results.png}\\[0.12cm]
+            {\SmallFont\textbf{Figura 4.} De izquierda a derecha: Mapa generador ($p=2.0$); Imagen original ($I$); Imagen cifrada ($C$) como ruido aleatorio; Descifrado legítimo sin pérdidas ($\text{MSE}=0.0$); Fallo total de descifrado con clave perturbada ($x_0 + 10^{-14}$).}
+        \end{center}
+    }{0.30cm}
+
+    % ---------------------------------------------------------------------
+    % BLOQUE 5 (ALERTA): SENSIBILIDAD A LA CLAVE Y MÉTRICAS (WU ET AL., 2011)
+    % ---------------------------------------------------------------------
+    \posteralertblock{5. Sensibilidad a la Clave y Efecto Avalancha (Wu et al., 2011)}{%
+        Al perturbar la condición inicial en apenas $\mathbf{\Delta x_0 = 10^{-14}}$, la divergencia exponencial ($\lambda = \ln 2$) cambia por completo el ordenamiento de píxeles y la secuencia $S_i$:
+
+        \vspace{0.18cm}
+        \begin{center}
+            \includegraphics[width=0.99\linewidth]{sensitivity_analysis.png}\\[0.12cm]
+            {\SmallFont\textbf{Figura 5.} Evaluación diferencial: Imagen original ($I$); Cifrada nominal $C_1(x_0)$; Cifrada perturbada $C_2(x_0 + 10^{-14})$; Diferencia absoluta $|C_1 - C_2|$ ($\text{NPCR}=99.64\%$); Descifrado fallido.}
+        \end{center}
+
+        \vspace{0.18cm}
+        \renewcommand{\arraystretch}{1.32}
+        \resizebox{\linewidth}{!}{%
+            \begin{tabular}{lccc}
+                \toprule
+                \rowcolor{AccentRed}
+                {\color{white}\textbf{Métrica Criptográfica}} & {\color{white}\textbf{Valor Experimental}} & {\color{white}\textbf{Valor Ideal (Wu et al., 2011)}} & {\color{white}\textbf{Diagnóstico}} \\
+                \midrule
+                \textbf{Fidelidad (MSE)} $\frac{1}{MN}\sum(I - I_{\text{dec}})^2$ & $\mathbf{0.000000}$ & $0.0$ & Reconstrucción 100\% exacta \\
+                \rowcolor{AlertBg}
+                \textbf{NPCR} ($\Delta x_0 = 10^{-14}$) & $\mathbf{99.6414\%}$ & $99.6094\%$ & Casi el 100\% de píxeles cambia \\
+                \textbf{UACI} ($\Delta x_0 = 10^{-14}$) & $\mathbf{33.4572\%}$ & $33.4635\%$ & Cambio de intensidad cercano al ideal \\
+                \rowcolor{AlertBg}
+                \textbf{Fallo con clave errónea} ($x_0 + 10^{-14}$) & $\mathbf{99.4827\%}$ & $\approx 100.0\%$ & Inmunidad ante aproximación de clave \\
+                \bottomrule
+            \end{tabular}%
+        }
+    }{0.30cm}
+
+    % ---------------------------------------------------------------------
+    % BLOQUE 6: INGENIERÍA DE SOFTWARE, CONCLUSIONES Y REFERENCIAS
+    % ---------------------------------------------------------------------
+    \posterblock{6. Arquitectura de Software, Conclusiones y Referencias}{%
+        \noindent\colorbox{JavGoldLight}{%
+            \parbox{\linewidth}{%
+                \vspace{0.2cm}\hspace*{0.35cm}%
+                \begin{minipage}{\dimexpr\linewidth-0.7cm\relax}
+                    {\SubSecFont\color{JavBlue}Pipeline Modular y Reproducibilidad en Python:}\\[0.08cm]
+                    \TinyFont
+                    $\bullet$ \texttt{src/maps.py} y \texttt{src/lyapunov.py}: Clases (\texttt{TentMap}, \texttt{LogisticMap}) y cálculos en NumPy.\\
+                    $\bullet$ \texttt{src/cipher.py} y \texttt{run\_experiments.py}: Procesamiento CLI para cualquier imagen (\texttt{--image ruta.png --output-dir outputs}).\\
+                    $\bullet$ \texttt{tests/test\_lyapunov.py}: 5 pruebas unitarias automatizadas ($\lambda=\ln 2$, ventanas periódicas, punto fijo, $\text{MSE}=0$, NPCR/UACI).
+                \end{minipage}%
+                \vspace{0.2cm}%
+            }%
+        }
+
+        \vspace{0.2cm}
+        \begin{itemize}\itemsep0.16em
+            \item \textbf{Convergencia Numérica Exacta:} El cálculo numérico de $\lambda$ en el Mapa de Tienda coincide con la solución analítica $\lambda(p) = \ln(p)$, alcanzando un error mínimo de $1.09 \times 10^{-13}$ en $p=2.0$.
+            \item \textbf{Superioridad y Seguridad Criptográfica:} En $p=2.0$, el Mapa de Tienda mantiene caos continuo sin ventanas periódicas, logrando un cifrado completamente reversible ($\text{MSE}=0$) y alta sensibilidad ante perturbaciones mínimas de la clave ($\text{NPCR}=99.6414\%$, $\text{UACI}=33.4572\%$).
+        \end{itemize}
+
+        \vspace{0.18cm}
+        \noindent\colorbox{JavLightBlue}{%
+            \parbox{\linewidth}{%
+                \vspace{0.2cm}\hspace*{0.35cm}%
+                \begin{minipage}{\dimexpr\linewidth-0.7cm\relax}
+                    \TinyFont
+                    \textbf{\color{JavBlue}Referencias Bibliográficas Verificadas:}\\[0.06cm]
+                    \begin{thebibliography}{9}
+                        \setlength{\itemsep}{1pt}
+                        \bibitem{zhang2023} B.~Zhang y L.~Liu, ``Chaos-based image encryption: review, application, and challenges,'' \textit{Mathematics (MDPI)}, vol.~11, no.~11, p.~2585, 2023. \href{https://www.mdpi.com/2227-7390/11/11/2585}{[DOI]}
+                        \bibitem{amin2010} M.~Amin, O.~S.~Faragallah y A.~A.~Abd El-Latif, ``A chaotic block cipher algorithm for image cryptosystems,'' \textit{Commun. Nonlinear Sci. Numer. Simul.}, vol.~15, no.~11, pp.~3484--3497, 2010. \href{https://www.researchgate.net/publication/223209004_A_chaotic_block_cipher_algorithm_for_image_cryptosystems}{[Enlace]}
+                        \bibitem{wu2011} Y.~Wu, J.~P.~Noonan y S.~Agaian, ``NPCR and UACI randomness tests for image encryption,'' \textit{Cyber Journals: JSAT}, vol.~1, no.~2, pp.~31--38, 2011. \href{https://www.semanticscholar.org/paper/NPCR-and-UACI-Randomness-Tests-for-Image-Encryption-Wu-Noonan/2b479abce221135af6065f9f8352e09cbfb5733a}{[Enlace]}
+                        \bibitem{may1976} R.~M.~May, ``Simple mathematical models with very complicated dynamics,'' \textit{Nature}, vol.~261, no.~5560, pp.~459--467, 1976.
+                    \end{thebibliography}
+                \end{minipage}%
+                \vspace{0.2cm}%
+            }%
+        }
+    }{0.30cm}
+
+\end{minipage}
+
+\vspace{0.25cm}
+
+% =========================================================================
+% 4. PIE DE PÁGINA INSTITUCIONAL
+% =========================================================================
+\noindent\colorbox{JavGold}{\parbox{\textwidth}{\vspace{0.12cm}}}\par
+\noindent\colorbox{JavBlue}{%
+    \parbox{\textwidth}{%
+        \vspace{0.35cm}
+        \centering
+        {\SmallFont\color{white}\textbf{Pontificia Universidad Javeriana Cali} \quad\textbar\quad Facultad de Ingeniería y Ciencias --- Departamento de Electrónica y Ciencias de la Computación \quad\textbar\quad \color{JavGold}\textbf{Repositorio:} \texttt{https://github.com/migueangel1228/Proyecto-Computaci-n-Cientifica}}
+        \vspace{0.35cm}
+    }%
+}
+
+\end{document}

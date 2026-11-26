@@ -24,6 +24,10 @@ from .cipher import (
     decrypt_image,
     calculate_metrics,
 )
+from .bifurcation import (
+    compute_tent_bifurcation,
+    compute_logistic_bifurcation,
+)
 
 
 def setup_style():
@@ -334,6 +338,111 @@ def plot_comparison(save_path: str = "figures/lyapunov_comparison_logistic_vs_te
 
     fig.suptitle("Comparación del Coeficiente de Lyapunov: Mapa Logístico vs. Modelo de Tienda",
                  fontweight='bold', y=0.98)
+
+    os.makedirs(os.path.dirname(save_path), exist_ok=True)
+    plt.savefig(save_path)
+    plt.close()
+    print(f"[OK] Grafica guardada: {save_path}")
+
+
+def plot_tent_bifurcation(
+    save_path: str = "figures/tent_bifurcation.png",
+    num_p: int = 2500,
+    n_transient: int = 500,
+    n_keep: int = 300,
+):
+    """
+    Grafica el diagrama de bifurcación simple del Mapa de Tienda en función de p in [0, 2].
+    """
+    setup_style()
+    fig, ax = plt.subplots(figsize=(10, 6))
+
+    p_vals, x_kept, p_flat, x_flat = compute_tent_bifurcation(
+        p_min=0.0, p_max=2.0, num_p=num_p, n_transient=n_transient, n_keep=n_keep
+    )
+
+    ax.plot(p_flat, x_flat, ',k', alpha=0.25, rasterized=True)
+
+    ax.set_title("Diagrama de Bifurcación - Mapa de Tienda", fontweight='bold')
+    ax.set_xlabel(r"Parámetro $p$")
+    ax.set_ylabel(r"$x$")
+    ax.set_xlim(0.0, 2.0)
+    ax.set_ylim(0.0, 1.0)
+
+    os.makedirs(os.path.dirname(save_path), exist_ok=True)
+    plt.savefig(save_path)
+    plt.close()
+    print(f"[OK] Grafica guardada: {save_path}")
+
+
+def plot_logistic_bifurcation(
+    save_path: str = "figures/logistic_bifurcation.png",
+    num_r: int = 2500,
+    n_transient: int = 500,
+    n_keep: int = 300,
+):
+    """
+    Grafica el diagrama de bifurcación simple del Mapa Logístico en función de r in [1, 4].
+    """
+    setup_style()
+    fig, ax = plt.subplots(figsize=(10, 6))
+
+    r_vals, x_kept, r_flat, x_flat = compute_logistic_bifurcation(
+        r_min=1.0, r_max=4.0, num_r=num_r, n_transient=n_transient, n_keep=n_keep
+    )
+
+    ax.plot(r_flat, x_flat, ',k', alpha=0.25, rasterized=True)
+
+    ax.set_title("Diagrama de Bifurcación - Mapa Logístico", fontweight='bold')
+    ax.set_xlabel(r"Parámetro $\mu$")
+    ax.set_ylabel(r"$x$")
+    ax.set_xlim(1.0, 4.0)
+    ax.set_ylim(0.0, 1.0)
+
+    os.makedirs(os.path.dirname(save_path), exist_ok=True)
+    plt.savefig(save_path)
+    plt.close()
+    print(f"[OK] Grafica guardada: {save_path}")
+
+
+def plot_bifurcation_comparison(
+    save_path: str = "figures/bifurcation_comparison_logistic_vs_tent.png",
+    num_points: int = 2000,
+    n_transient: int = 500,
+    n_keep: int = 250,
+):
+    """
+    Compara lado a lado los diagramas de bifurcación simples:
+    - Izquierda: Mapa Logístico.
+    - Derecha: Mapa de Tienda.
+    """
+    setup_style()
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.5))
+
+    # 1. Mapa Logistico
+    r_vals, _, r_flat, x_flat_log = compute_logistic_bifurcation(
+        r_min=1.0, r_max=4.0, num_r=num_points, n_transient=n_transient, n_keep=n_keep
+    )
+    ax1.plot(r_flat, x_flat_log, ',k', alpha=0.25, rasterized=True)
+    ax1.set_title("Mapa Logístico", fontweight='bold', fontsize=11)
+    ax1.set_xlabel(r"Parámetro $\mu$")
+    ax1.set_ylabel(r"$x$")
+    ax1.set_xlim(1.0, 4.0)
+    ax1.set_ylim(0.0, 1.0)
+
+    # 2. Mapa de Tienda
+    p_vals, _, p_flat, x_flat_tent = compute_tent_bifurcation(
+        p_min=0.0, p_max=2.0, num_p=num_points, n_transient=n_transient, n_keep=n_keep
+    )
+    ax2.plot(p_flat, x_flat_tent, ',k', alpha=0.25, rasterized=True)
+    ax2.set_title("Mapa de Tienda", fontweight='bold', fontsize=11)
+    ax2.set_xlabel(r"Parámetro $p$")
+    ax2.set_ylabel(r"$x$")
+    ax2.set_xlim(0.0, 2.0)
+    ax2.set_ylim(0.0, 1.0)
+
+    fig.suptitle("Comparación de Diagramas de Bifurcación: Logístico vs. Tienda",
+                 fontweight='bold', fontsize=13, y=0.98)
 
     os.makedirs(os.path.dirname(save_path), exist_ok=True)
     plt.savefig(save_path)

@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+
+% =========================================================================
+% PÓSTER ACADÉMICO MODERNO (TCOLORBOX - 2 COLUMNAS)
+% Tamaño estándar: A1 vertical (594 mm x 841 mm)
+% Compatible con Overleaf, TeX Live, MiKTeX (pdflatex / xelatex)
+% =========================================================================
+\usepackage[paperwidth=59.4cm, paperheight=84.1cm, margin=1.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\graphicspath{{../figures/}{figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{url}
+
+% --- Paquete TColorBox para tarjetas científicas de alto impacto ---
+\usepackage[most]{tcolorbox}
+
+% --- Paleta Cromática Académica e Institucional ---
+\definecolor{JavNavy}{RGB}{0, 38, 97}        % Azul Javeriana oscuro
+\definecolor{JavBlue}{RGB}{10, 72, 160}      % Azul medio de contraste
+\definecolor{JavGold}{RGB}{212, 160, 23}     % Dorado institucional
+\definecolor{CardBg}{RGB}{252, 253, 255}     % Fondo de tarjeta casi blanco
+\definecolor{CardBorder}{RGB}{205, 218, 235} % Borde sutil
+\definecolor{TextDark}{RGB}{30, 41, 59}      % Gris oscuro de alta legibilidad
+\definecolor{AccentCrimson}{RGB}{183, 28, 28}% Alerta / Caos
+\definecolor{MetricBg}{RGB}{241, 246, 254}   % Fondo de cajas de métricas
+\definecolor{SuccessGreen}{RGB}{26, 115, 60} % Verde verificación
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+
+% --- Estilos de Tarjetas TColorBox ---
+\tcbset{
+    basecard/.style={
+        enhanced,
+        colback=CardBg,
+        coltext=TextDark,
+        fonttitle=\bfseries\large,
+        coltitle=white,
+        attach boxed title to top left={xshift=1.2cm, yshift=-3mm},
+        boxed title style={
+            colback=JavNavy,
+            colframe=JavGold,
+            arc=3mm,
+            boxrule=1.5pt,
+            left=8pt, right=8pt, top=4pt, bottom=4pt
+        },
+        boxrule=1.2pt,
+        colframe=CardBorder,
+        arc=4mm,
+        shadow={1mm}{-1mm}{0mm}{black!12},
+        left=14pt, right=14pt, top=14pt, bottom=12pt
+    },
+    alertcard/.style={
+        basecard,
+        boxed title style={
+            colback=AccentCrimson,
+            colframe=JavGold,
+            arc=3mm,
+            boxrule=1.5pt,
+            left=8pt, right=8pt, top=4pt, bottom=4pt
+        },
+        colframe=AccentCrimson!40
+    }
+}
+
+\begin{document}
+
+% =========================================================================
+% ENCABEZADO PRINCIPAL (BANNER SUPERIOR INSTITUCIONAL)
+% =========================================================================
+\begin{tcolorbox}[
+    enhanced,
+    colback=JavNavy,
+    colframe=JavGold,
+    boxrule=2.5pt,
+    arc=5mm,
+    shadow={2mm}{-2mm}{0mm}{black!20},
+    left=20pt, right=20pt, top=18pt, bottom=18pt
+]
+    \centering
+    {\fontsize{34}{40}\selectfont \textbf{\color{white}Diagnóstico Numérico del Caos en el Mapa de Tienda}}\\[0.3ex]
+    {\fontsize{28}{34}\selectfont \textbf{\color{JavGold}y Cifrado Caótico de Imágenes Digitales (Amin et al., 2010)}}\\[0.8ex]
+    \vspace{0.4cm}
+    {\fontsize{20}{24}\selectfont \color{white}\textbf{Miguel Ángel Padilla Rosero} \quad \textbar \quad \textbf{Docente: Juan Fernando Paz}}\\[0.4ex]
+    {\fontsize{16}{20}\selectfont \color{white!90}Pontificia Universidad Javeriana Cali --- Facultad de Ingeniería y Ciencias --- Curso: Computación Científica}\\[0.3ex]
+    {\fontsize{13}{16}\selectfont \color{JavGold!90}\textbf{Repositorio Oficial de Código:} \url{https://github.com/migueangel1228/Proyecto-Computaci-n-Cientifica}}
+\end{tcolorbox}
+
+\vspace{0.6cm}
+
+% =========================================================================
+% BANNER DE DESTACADOS / RESUMEN RÁPIDO
+% =========================================================================
+\begin{tcolorbox}[
+    enhanced,
+    colback=MetricBg,
+    colframe=JavBlue!40,
+    boxrule=1.0pt,
+    arc=3mm,
+    left=15pt, right=15pt, top=8pt, bottom=8pt
+]
+    \centering
+    \begin{minipage}{0.23\textwidth}
+        \centering
+        {\large\bfseries\color{JavNavy} Coeficiente de Lyapunov}\\[0.1ex]
+        {\huge\bfseries\color{AccentCrimson} $\lambda = \ln(2) \approx 0.6931$}\\[0.1ex]
+        {\small Error analítico: $1.09 \times 10^{-13}$}
+    \end{minipage}
+    \hfill\vline\hfill
+    \begin{minipage}{0.23\textwidth}
+        \centering
+        {\large\bfseries\color{JavNavy} Fidelidad de Descifrado}\\[0.1ex]
+        {\huge\bfseries\color{SuccessGreen} $\text{MSE} = 0.000000$}\\[0.1ex]
+        {\small Recuperación idéntica y sin pérdidas}
+    \end{minipage}
+    \hfill\vline\hfill
+    \begin{minipage}{0.23\textwidth}
+        \centering
+        {\large\bfseries\color{JavNavy} Sensibilidad a la Clave}\\[0.1ex]
+        {\huge\bfseries\color{JavBlue} $\text{NPCR} = 99.6414\%$}\\[0.1ex]
+        {\small Ideal teórico de Wu: $99.6094\%$}
+    \end{minipage}
+    \hfill\vline\hfill
+    \begin{minipage}{0.23\textwidth}
+        \centering
+        {\large\bfseries\color{JavNavy} Uniformidad de Difusión}\\[0.1ex]
+        {\huge\bfseries\color{JavNavy} $\text{UACI} = 33.4572\%$}\\[0.1ex]
+        {\small Ruido blanco ideal: $33.4635\%$}
+    \end{minipage}
+\end{tcolorbox}
+
+\vspace{0.6cm}
+
+% =========================================================================
+% CUERPO DEL PÓSTER EN DOS COLUMNAS BALANCEADAS
+% =========================================================================
+\begin{minipage}[t]{0.488\textwidth}
+
+    % TARJETA 1: INTRODUCCIÓN Y PROBLEMA
+    \begin{tcolorbox}[basecard, title=1. Introducción y Formulación del Problema]
+        La protección de información visual digital en redes abiertas exige algoritmos simétricos resistentes a criptoanálisis diferencial y estadístico. Las transformaciones lineales y cifradores de bloque estándar resultan deficientes por el alto volumen de datos y correlación entre píxeles vecinos.
+        
+        \textbf{Problema Central:} Formular e implementar un marco computacional riguroso en Python que evalúe el exponente de Lyapunov y las bifurcaciones en transformaciones 1D, comprobando por qué el \textbf{Mapa de Tienda} resulta criptográficamente superior al \textbf{Mapa Logístico}, para posteriormente construir un cifrador de imágenes con difusión y confusión de alto desempeño.
+        
+        \textbf{Metodología Computacional:}
+        \begin{itemize}\itemsep0.2em
+            \item \textbf{Precisión e Invarianza:} Suma logarítmica para mitigar \textit{underflow} y salvaguarda $\varepsilon = 10^{-14}$ contra singularidades.
+            \item \textbf{Vectorización en NumPy:} Aceleración computacional sobre matrices bidimensionales e iteraciones de órbita.
+            \item \textbf{Verificación Automatizada:} Suite formal de pruebas unitarias (`tests/test_lyapunov.py` y `tests/test_bifurcation.py`).
+        \end{itemize}
+    \end{tcolorbox}
+
+    \vspace{0.5cm}
+
+    % TARJETA 2: SISTEMAS DINÁMICOS Y LYAPUNOV
+    \begin{tcolorbox}[basecard, title=2. Modelado Matemático: Coeficiente de Lyapunov]
+        Dada una recurrencia unidimensional $x_{n+1} = f(x_n)$, el Coeficiente de Lyapunov cuantifica la tasa asintótica de divergencia orbital entre condiciones iniciales infinitesimalmente separadas:
+        \begin{equation*}
+            \lambda = \lim_{N \to \infty} \frac{1}{N} \sum_{i=0}^{N-1} \ln |f'(x_i)|, \quad \text{con } \lambda > 0 \iff \text{Caos Determinista}
+        \end{equation*}
+
+        \textbf{Mapa de Tienda (\textit{Tent Map}):}
+        \begin{equation*}
+            f(x) = \begin{cases} p\,x, & x < 0.5 \\ p\,(1-x), & x \ge 0.5 \end{cases} \implies |f'(x)| = p \implies \mathbf{\lambda(p) = \ln(p)}
+        \end{equation*}
+
+        \begin{center}
+            \includegraphics[width=0.98\linewidth]{tent_lyapunov.png}
+            \captionof{figure}{Barrido paramétrico de Lyapunov para el Mapa de Tienda: concordancia perfecta entre solución analítica $\lambda(p) = \ln(p)$ y cómputo numérico.}
+        \end{center}
+
+        \textbf{Justificación frente al Mapa Logístico ($x_{n+1} = r\,x_n(1 - x_n)$):}
+        En el Mapa Logístico, la curva de Lyapunov sufre interrupciones por ventanas periódicas de Li-Yorke ($\lambda < 0$), notablemente en la ventana de período 3 ($r = 3.83 \implies \lambda \approx -0.3695$). Un criptosistema basado en el mapa logístico colapsaría a una órbita cíclica predecible. En contraste, el Mapa de Tienda garantiza $\lambda > 0$ continuo y monótono para todo $p > 1$.
+    \end{tcolorbox}
+
+    \vspace{0.5cm}
+
+    % TARJETA 3: DIAGRAMA DE BIFURCACIÓN
+    \begin{tcolorbox}[basecard, title=3. Diagrama de Bifurcación: Ausencia de Ventanas Periódicas]
+        Dado que $|f'(x)| = p > 1$ en casi todo punto para $p > 1$, la regla de la cadena demuestra que \textbf{no pueden existir órbitas periódicas estables}:
+        \begin{equation*}
+            \left|\frac{d}{dx} f^k(x)\right| = \prod_{i=0}^{k-1} |f'(x_i)| = p^k > 1 \quad (\text{Todos los ciclos son repulsores inestables})
+        \end{equation*}
+
+        \begin{center}
+            \includegraphics[width=0.98\linewidth]{tent_bifurcation.png}
+            \captionof{figure}{Diagrama de bifurcación del Mapa de Tienda: contracción a $x^*=0$ en $p \le 1$, fusión de bandas caóticas y caos pleno en $p=2.0$.}
+        \end{center}
+
+        \textbf{Propiedades dinámicas clave:}
+        \begin{itemize}\itemsep0.2em
+            \item \textbf{Para $p \le 1.0$:} Contracción asintótica al origen $x^* = 0$.
+            \item \textbf{Para $1 < p \le \sqrt{2}$:} Caos en bandas disjuntas. En $p = \sqrt{2} \approx 1.4142$, ocurre la fusión de 2 bandas en 1 sola.
+            \item \textbf{Para $p = 2.0$:} El atractor abarca completamente el intervalo unitario $[0, 1]$ con densidad ergódica homogénea.
+        \end{itemize}
+    \end{tcolorbox}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.488\textwidth}
+
+    % TARJETA 4: CRIPTOSISTEMA
+    \begin{tcolorbox}[basecard, title=4. Arquitectura del Criptosistema 1D (Amin et al., 2010)]
+        El criptosistema procesa una imagen en escala de grises de $M \times N$ píxeles ($L = M \cdot N$), utilizando la clave secreta $K = (x_0, p=2.0)$:
+        
+        \begin{enumerate}\itemsep0.25em
+            \item \textbf{Keystream:} Se generan $L$ iteraciones caóticas $X$ (descartando $N_{\text{trans}} = 500$ transitorios). Se discretiza:
+            \begin{equation*}
+                S_i = \lfloor |x_i| \cdot 10^{14} \rfloor \pmod{256}, \quad S_i \in \{0, \dots, 255\}
+            \end{equation*}
+            \item \textbf{Confusión (Permutación Espacial):} Se reordenan los píxeles mediante el ordenamiento indirecto de la secuencia caótica:
+            \begin{equation*}
+                \mathbf{perm} = \operatorname{argsort}(X) \implies P'_i = P[\mathbf{perm}[i]]
+            \end{equation*}
+            \item \textbf{Difusión (XOR Encadenado):}
+            \begin{equation*}
+                C_i = P'_i \oplus S_i \oplus C_{i-1}, \quad \text{con condición de frontera } C_{-1} = \text{IV} = 105
+            \end{equation*}
+            \item \textbf{Descifrado Invertible:} $P'_i = C_i \oplus S_i \oplus C_{i-1}$, y recuperación posicional $P[\mathbf{perm}[i]] = P'_i$, garantizando $\text{MSE} = 0.0$.
+        \end{enumerate}
+    \end{tcolorbox}
+
+    \vspace{0.5cm}
+
+    % TARJETA 5: DEMOSTRACIÓN VISUAL
+    \begin{tcolorbox}[basecard, title=5. Demostración Visual de Cifrado y Descifrado]
+        \begin{center}
+            \includegraphics[width=0.98\linewidth]{encryption_results.png}
+            \captionof{figure}{Pipeline de cifrado sobre imagen estándar: (a) Mapa generador en $p=2.0$; (b) Original; (c) Criptograma; (d) Descifrado con clave legítima ($\text{MSE}=0.0$); (e) Falla total ante clave con micro-perturbación de $10^{-14}$.}
+        \end{center}
+    \end{tcolorbox}
+
+    \vspace{0.5cm}
+
+    % TARJETA 6: SENSIBILIDAD Y AVALANCHA (ALERTCARD)
+    \begin{tcolorbox}[alertcard, title=6. Sensibilidad a la Clave y Efecto Avalancha (Wu et al., 2011)]
+        Se evaluó el comportamiento ante una perturbación infinitesimal $\mathbf{\Delta x_0 = 10^{-14}}$ en la clave:
+        
+        \begin{center}
+            \includegraphics[width=0.98\linewidth]{sensitivity_analysis.png}
+            \captionof{figure}{Análisis de sensibilidad: la diferencia $|C_1 - C_2|$ genera ruido blanco puro homogéneo.}
+        \end{center}
+
+        \vspace{-0.2cm}
+        \begin{table}[H]
+            \centering
+            \small
+            \begin{tabularx}{\linewidth}{Xccc}
+                \toprule
+                \textbf{Métrica Estadística} & \textbf{Valor Experimental} & \textbf{Cota Teórica Ideal} & \textbf{Diagnóstico Criptográfico} \\
+                \midrule
+                \textbf{Fidelidad (MSE)} & $\mathbf{0.000000}$ & $0.0$ & Descifrado matemáticamente exacto \\
+                \textbf{NPCR ($\Delta x_0 = 10^{-14}$)} & $\mathbf{99.6414\%}$ & $99.6094\%$ & Supera el umbral de significancia $\alpha=0.05$ \\
+                \textbf{UACI ($\Delta x_0 = 10^{-14}$)} & $\mathbf{33.4572\%}$ & $33.4635\%$ & Concordancia estricta con distribución uniforme \\
+                \textbf{Tasa de fallo de clave} & $\mathbf{99.4827\%}$ & $\approx 100.0\%$ & Inviolabilidad ante ataques de fuerza bruta \\
+                \bottomrule
+            \end{tabularx}
+        \end{table}
+    \end{tcolorbox}
+
+    \vspace{0.5cm}
+
+    % TARJETA 7: CONCLUSIONES
+    \begin{tcolorbox}[basecard, title=7. Conclusiones y Bibliografía]
+        \begin{enumerate}\itemsep0.25em
+            \item \textbf{Validación Analítica y Numérica:} El Coeficiente de Lyapunov experimental en $p=2.0$ reprodujo el valor exacto $\ln(2) \approx 0.69314718$ con un error de $1.09 \times 10^{-13}$, validando la estabilidad de la suma logarítmica.
+            \item \textbf{Carencia de Ventanas Periódicas:} El diagrama de bifurcación confirmó que en el Mapa de Tienda no existen bifurcaciones de duplicación de período ni ventanas periódicas estables, garantizando generación pseudoaleatoria ininterrumpida.
+            \item \textbf{Resistencia Criptográfica:} El criptosistema evidenció reconstrucción perfecta sin pérdida de información ($\text{MSE}=0.0$) e hipersensibilidad estricta frente a variaciones de $10^{-14}$ ($\text{NPCR} > 99.6\%$, $\text{UACI} \approx 33.46\%$).
+        \end{enumerate}
+
+        \vspace{0.1cm}
+        {\footnotesize
+        \textbf{Referencias Clave:} \\
+        \textbf{[1]} M. Amin, O. S. Faragallah, \& H. E. H. Abd El-Latif, ``A chaos-based block cipher algorithm for image encryption,'' \textit{Optics and Lasers in Engineering}, 48(2):189--194, 2010. \\
+        \textbf{[2]} Y. Wu, J. P. Noonan, \& S. Agaian, ``NPCR and UACI randomness tests for image encryption,'' \textit{Cyber Journals: Multidisciplinary Journals in Science and Technology}, 1(2):31--38, 2011. \\
+        \textbf{[3]} T. Y. Li \& J. A. Yorke, ``Period three implies chaos,'' \textit{Amer. Math. Monthly}, 82(10):985--992, 1975. \\
+        \textbf{[4]} X. Zhang \& X. Liu, ``Chaos-based image encryption: A review,'' \textit{Mathematics and Computers in Simulation}, 2023.
+        }
+    \end{tcolorbox}
+
+\end{minipage}
+
+\vfill
+
+% =========================================================================
+% PIE DE PÁGINA
+% =========================================================================
+\begin{tcolorbox}[
+    enhanced,
+    colback=JavNavy,
+    colframe=JavGold,
+    boxrule=1.5pt,
+    arc=3mm,
+    left=15pt, right=15pt, top=6pt, bottom=6pt
+]
+    \centering
+    {\small\color{white} Pontificia Universidad Javeriana Cali --- Facultad de Ingeniería y Ciencias --- Departamento de Electrónica y Ciencias de la Computación --- Proyecto Computación Científica 2026}
+\end{tcolorbox}
+
+\end{document}

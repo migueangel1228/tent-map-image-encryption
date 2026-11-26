@@ -37,6 +37,9 @@ from src.visualizer import (
     plot_comparison,
     plot_encryption_demo,
     plot_sensitivity_comparison,
+    plot_tent_bifurcation,
+    plot_logistic_bifurcation,
+    plot_bifurcation_comparison,
 )
 
 
@@ -98,6 +101,15 @@ def generate_all_figures(image_path: str = "data/sample_lena.png"):
     plot_logistic_lyapunov("figures/logistic_lyapunov.png")
     plot_comparison("figures/lyapunov_comparison_logistic_vs_tent.png")
 
+    print("-> Generando figura 4: Diagrama de Bifurcación - Mapa de Tienda...")
+    plot_tent_bifurcation("figures/tent_bifurcation.png")
+
+    print("-> Generando figura 5: Diagrama de Bifurcación - Mapa Logístico...")
+    plot_logistic_bifurcation("figures/logistic_bifurcation.png")
+
+    print("-> Generando figura 6: Comparativa de Diagramas de Bifurcación (Logístico vs. Tienda)...")
+    plot_bifurcation_comparison("figures/bifurcation_comparison_logistic_vs_tent.png")
+
     elapsed = time.time() - t0
     print(f"[Exito] Figuras cientificas generadas en {elapsed:.2f} segundos.")
 
@@ -155,6 +167,11 @@ def main():
         action="store_true",
         help="Omitir el calculo de benchmarks de Lyapunov y figuras de barridos.",
     )
+    parser.add_argument(
+        "--bifurcation-only",
+        action="store_true",
+        help="Generar unicamente los diagramas de bifurcacion cientificos y salir.",
+    )
 
     args = parser.parse_args()
 
@@ -162,6 +179,14 @@ def main():
     print("  COMPUTACION CIENTIFICA: PRIMERA ENTREGA")
     print("  Modelado de Caos 1D (Mapa de Tienda) y Cifrado de Imagenes (Amin et al., 2010)")
     print("=" * 70)
+
+    if args.bifurcation_only:
+        print_banner("GENERACION EXCLUSIVA: DIAGRAMAS DE BIFURCACION (300 DPI)")
+        plot_tent_bifurcation("figures/tent_bifurcation.png")
+        plot_logistic_bifurcation("figures/logistic_bifurcation.png")
+        plot_bifurcation_comparison("figures/bifurcation_comparison_logistic_vs_tent.png")
+        print("\n[OK] Diagramas de bifurcacion generados exitosamente en figures/")
+        return
 
     # Validar existencia de imagen por defecto o crear sintetica si no existe
     if not os.path.exists(args.image):

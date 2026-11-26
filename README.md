@@ -43,6 +43,16 @@ Demostración visual de cómo agregar una perturbación microscópica de apenas 
 * **Panel (d):** Matriz de diferencia absoluta $|C_1 - C_2|$, evidenciando ruido blanco homogéneo con $\text{NPCR} = 99.64\%$ y $\text{UACI} = 33.46\%$, lo que comprueba que una variación infinitesimal modifica integralmente el resultado.
 * **Panel (e):** Falla catastrófica del descifrado ante una clave errónea (tasa de error del $99.48\%$).
 
+### 2.4. Diagrama de Bifurcación del Mapa de Tienda y Fusión de Bandas Caóticas
+Caracterización del atractor en el espacio de estados en función del parámetro $p \in [0, 2]$. Se evidencia la contracción al origen $x^*=0$ en $p \le 1$, la transición directa a bandas caóticas en $p > 1$ gobernadas por las envolventes analíticas exactas $x_{\max}(p) = p/2$ y $x_{\min}(p) = p(1 - p/2)$, la fusión de 2 bandas caóticas en $p = \sqrt{2} \approx 1.4142$, y la expansión al intervalo completo $[0, 1]$ en $p=2.0$, confirmando la **ausencia total de ventanas periódicas** ($|f'(x)|=p>1$):
+
+![Diagrama de Bifurcación Mapa de Tienda](figures/tent_bifurcation.png)
+
+#### Comparativa con el Mapa Logístico (Póster Científico):
+Contraste entre la cascada de duplicación de período (Feigenbaum) con ventanas periódicas inestables en el Logístico vs. el caos monótono continuo en el Mapa de Tienda:
+
+![Comparación de Bifurcaciones Logístico vs Tienda](figures/bifurcation_comparison_logistic_vs_tent.png)
+
 ---
 
 ## 3. Fundamentación Matemática y Algorítmica
@@ -109,10 +119,13 @@ Proyecto-Computacion-Cientifica/
 │   └── TEORIA_EXPONENTE_LYAPUNOV.tex   # Respaldo teórico extendido
 ├── figures/
 │   ├── tent_lyapunov.png               # Barrido de lambda(p) en el Mapa de Tienda
+│   ├── tent_bifurcation.png            # Diagrama de bifurcación y fusión de bandas del Mapa de Tienda
+│   ├── bifurcation_comparison_logistic_vs_tent.png # Comparativa de bifurcaciones (Logístico vs Tienda)
+│   ├── logistic_bifurcation.png        # Diagrama de bifurcación auxiliar del Logístico
 │   ├── encryption_results.png          # Demostración del cifrado 1D (Amin et al.)
 │   ├── sensitivity_analysis.png        # Comparativa visual de sensibilidad y avalancha
 │   ├── logistic_lyapunov.png           # Barrido auxiliar del Mapa Logístico
-│   └── lyapunov_comparison_logistic_vs_tent.png # Comparación de modelos
+│   └── lyapunov_comparison_logistic_vs_tent.png # Comparación de espectros de Lyapunov
 ├── outputs/                            # Carpeta con imágenes exportadas individuales
 │   ├── sample_lena_original.png
 │   ├── sample_lena_cifrada.png
@@ -124,10 +137,13 @@ Proyecto-Computacion-Cientifica/
 │   ├── __init__.py                     # Exportaciones modulares
 │   ├── maps.py                         # Clases TentMap y LogisticMap
 │   ├── lyapunov.py                     # Cálculo y barridos del Coeficiente de Lyapunov
+│   ├── bifurcation.py                  # Algoritmos vectorizados y envolventes de bifurcación
 │   ├── cipher.py                       # Criptosistema 1D, I/O de imágenes y métricas
 │   └── visualizer.py                   # Renderizado y generación de figuras a 300 DPI
 ├── tests/
-│   └── test_lyapunov.py                # 5 pruebas unitarias esenciales con sustento teórico
+│   ├── test_lyapunov.py                # 5 pruebas unitarias de Lyapunov y criptografía
+│   └── test_bifurcation.py             # 5 pruebas unitarias de atractor y bifurcación
+├── standalone_bifurcation.py           # Script directo interactivo del diagrama de bifurcación
 ├── run_experiments.py                  # Script principal con interfaz CLI
 ├── requirements.txt                    # Dependencias del proyecto
 └── README.md
@@ -147,9 +163,18 @@ pip install -r requirements.txt
 python -m unittest discover tests -v
 ```
 
-### Ejecutar Benchmarks y Generar Figuras Científicas:
+### Ejecutar Benchmarks y Generar Todas las Figuras Científicas (300 DPI):
 ```bash
 python run_experiments.py
+```
+
+### Generar Únicamente los Diagramas de Bifurcación:
+```bash
+# Modo CLI integrado:
+python run_experiments.py --bifurcation-only
+
+# Modo interactivo (con ventana gráfica plt.show()):
+python standalone_bifurcation.py
 ```
 
 ### Cifrar y Descifrar Cualquier Imagen Propia:
