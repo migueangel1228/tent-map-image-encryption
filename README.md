@@ -1,21 +1,22 @@
-# Diagnóstico Numérico del Caos en el Mapa de Tienda y Cifrado de Imágenes (Amin et al., 2010)
+# Cifrado Caótico de Imágenes Digitales y Diagnóstico Numérico del Caos en el Mapa de Tienda
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-5%20passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/tests-9%20passed-brightgreen.svg)]()
 [![NumPy](https://img.shields.io/badge/numpy-vectorized-orange.svg)](https://numpy.org/)
 [![Pillow](https://img.shields.io/badge/pillow-image--io-green.svg)](https://python-pillow.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+> **Autor:** Miguel Ángel Padilla Rosero  
 > **Curso:** Computación Científica  
-> **Docente:** Juan Fernando Paz  
-> **Evaluación:** Primera Entrega — Formulación y Solución del Problema  
-> **Institución:** Pontificia Universidad Javeriana Cali  
+> **Docente:** Prof. Juan Fernando Paz  
+> **Institución:** Pontificia Universidad Javeriana Cali — Facultad de Ingeniería y Ciencias  
+> **Documentos:** [Póster Científico (`POSTER_FINAL.tex`)](docs/POSTER_FINAL.tex) · [Informe Primera Entrega (`INFORME_PRIMERA_ENTREGA.tex`)](docs/INFORME_PRIMERA_ENTREGA.tex)
 
 ---
 
 ## 1. Visión General del Proyecto
 
-Este repositorio contiene la **Primera Entrega** del curso de Computación Científica, estructurado en torno a dos ejes matemáticos y computacionales:
+Este repositorio contiene el desarrollo teórico, numérico y computacional del proyecto de **Computación Científica**, estructurado en torno a dos ejes matemáticos y computacionales:
 
 1. **Modelado y Diagnóstico del Caos en el Mapa de Tienda (*Tent Map*):** Estudio analítico y numérico del **Coeficiente de Lyapunov ($\lambda$)**, deducción de su solución exacta ($\lambda(p) = \ln(p)$), verificación de su régimen caótico monótono continuo en $p=2.0$ ($\lambda = \ln(2) \approx 0.693147$), y justificación de su superioridad frente a modelos alternativos como el logístico debido a la ausencia total de ventanas de periodicidad estables (Li \& Yorke, 1975; Zhang \& Liu, 2023).
 2. **Cifrado Caótico de Imágenes Digitales (Amin et al., 2010):** Criptosistema simétrico para imágenes digitales en escala de grises que integra confusión por ordenamiento indirecto de órbitas caóticas y difusión XOR encadenada, con soporte para procesar **cualquier imagen arbitraria** (PNG, JPG, BMP), evaluando cuantitativamente la **Fidelidad de Descifrado** ($\text{MSE} = 0.0$) y la **Sensibilidad a la Clave** mediante las métricas estandarizadas **NPCR** y **UACI** ante perturbaciones microscópicas de la clave secreta ($\Delta x_0 = 10^{-14}$) según el marco teórico de Wu, Noonan y Agaian (2011).
@@ -113,10 +114,8 @@ Proyecto-Computacion-Cientifica/
 ├── data/
 │   └── sample_lena.png                 # Imagen estándar de prueba (256x256)
 ├── docs/
-│   ├── INFORME_PRIMERA_ENTREGA.tex     # Documento formal (8 secciones, <= 8 págs de cuerpo)
-│   ├── GUIA_SUSTENTACION.tex           # Banco de preguntas/respuestas de sustentación
-│   ├── RESUMEN_PAPERS.tex              # Trazabilidad bibliográfica de las referencias
-│   └── TEORIA_EXPONENTE_LYAPUNOV.tex   # Respaldo teórico extendido
+│   ├── INFORME_PRIMERA_ENTREGA.tex     # Informe formal del proyecto
+│   └── POSTER_FINAL.tex                # Póster académico A1 (LaTeX)
 ├── figures/
 │   ├── tent_lyapunov.png               # Barrido de lambda(p) en el Mapa de Tienda
 │   ├── tent_bifurcation.png            # Diagrama de bifurcación y fusión de bandas del Mapa de Tienda
