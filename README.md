@@ -4,7 +4,7 @@
 [![Tests](https://img.shields.io/badge/tests-9%20passed-brightgreen.svg)]()
 [![NumPy](https://img.shields.io/badge/numpy-vectorized-orange.svg)](https://numpy.org/)
 [![Pillow](https://img.shields.io/badge/pillow-image--io-green.svg)](https://python-pillow.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#)
 
 > **Autor:** Miguel Ángel Padilla Rosero  
 > **Curso:** Computación Científica  
@@ -18,7 +18,7 @@
 
 Este repositorio contiene el desarrollo teórico, numérico y computacional del proyecto de **Computación Científica**, estructurado en torno a dos ejes matemáticos y computacionales:
 
-1. **Modelado y Diagnóstico del Caos en el Mapa de Tienda (*Tent Map*):** Estudio analítico y numérico del **Coeficiente de Lyapunov ($\lambda$)**, deducción de su solución exacta ($\lambda(p) = \ln(p)$), verificación de su régimen caótico monótono continuo en $p=2.0$ ($\lambda = \ln(2) \approx 0.693147$), y justificación de su superioridad frente a modelos alternativos como el logístico debido a la ausencia total de ventanas de periodicidad estables (Li \& Yorke, 1975; Zhang \& Liu, 2023).
+1. **Modelado y Diagnóstico del Caos en el Mapa de Tienda (*Tent Map*):** Estudio analítico y numérico del **Coeficiente de Lyapunov ($\lambda$)**, deducción de su solución exacta ($\lambda(p) = \ln(p)$), verificación de su régimen caótico monótono continuo en $p=2.0$ ($\lambda = \ln(2) \approx 0.693147$), y justificación de su superioridad frente a modelos alternativos como el logístico debido a la ausencia total de ventanas de periodicidad estables (Li & Yorke, 1975; Zhang & Liu, 2023).
 2. **Cifrado Caótico de Imágenes Digitales (Amin et al., 2010):** Criptosistema simétrico para imágenes digitales en escala de grises que integra confusión por ordenamiento indirecto de órbitas caóticas y difusión XOR encadenada, con soporte para procesar **cualquier imagen arbitraria** (PNG, JPG, BMP), evaluando cuantitativamente la **Fidelidad de Descifrado** ($\text{MSE} = 0.0$) y la **Sensibilidad a la Clave** mediante las métricas estandarizadas **NPCR** y **UACI** ante perturbaciones microscópicas de la clave secreta ($\Delta x_0 = 10^{-14}$) según el marco teórico de Wu, Noonan y Agaian (2011).
 
 ---
@@ -54,20 +54,28 @@ Contraste entre la cascada de duplicación de período (Feigenbaum) con ventanas
 
 ![Comparación de Bifurcaciones Logístico vs Tienda](figures/bifurcation_comparison_logistic_vs_tent.png)
 
+![Comparación de Lyapunov Logístico vs Tienda](figures/lyapunov_comparison_logistic_vs_tent.png)
+
 ---
 
 ## 3. Fundamentación Matemática y Algorítmica
 
 ### 3.1. Coeficiente de Lyapunov en Mapas Unidimensionales
 Dada una relación de recurrencia discreta $x_{n+1} = f(x_n)$, el Coeficiente de Lyapunov mide la tasa exponencial asintótica de divergencia orbital entre condiciones iniciales infinitesimalmente cercanas:
-$$\lambda = \lim_{N \to \infty} \frac{1}{N} \sum_{i=0}^{N-1} \ln |f'(x_i)|$$
+
+$$
+\lambda = \lim_{N \to \infty} \frac{1}{N} \sum_{i=0}^{N-1} \ln |f'(x_i)|
+$$
 
 * **$\lambda < 0$:** Régimen contractivo/estable (convergencia a punto fijo o ciclo periódico).
 * **$\lambda = 0$:** Régimen neutro o frontera de bifurcación.
 * **$\lambda > 0$:** **Régimen caótico** (divergencia exponencial de trayectorias e hipersensibilidad inicial).
 
 Para el **Mapa de Tienda**:
-$$f(x) = \begin{cases} px, & x < 0.5 \\ p(1-x), & x \ge 0.5 \end{cases} \implies |f'(x)| = p \implies \lambda(p) = \ln(p)$$
+
+$$
+f(x) = \begin{cases} px, & x < 0.5 \\ p(1-x), & x \ge 0.5 \end{cases} \implies |f'(x)| = p \implies \lambda(p) = \ln(p)
+$$
 
 En $p=2.0$, $\lambda = \ln(2) \approx 0.69314718 > 0$ con densidad uniforme $U(0, 1)$, ideal para criptografía.
 
@@ -79,11 +87,18 @@ En $p=2.0$, $\lambda = \ln(2) \approx 0.69314718 > 0$ con densidad uniforme $U(0
 ### 3.2. Criptosistema Caótico 1D (Amin et al., 2010)
 Implementado en `src/cipher.py` sobre una imagen en escala de grises de $M \times N$ píxeles ($L = M \cdot N$):
 1. **Keystream:** A partir de una semilla secreta $x_0$ y $p=2.0$, se genera la secuencia caótica $X$ y los bytes de clave $S_i = \lfloor |x_i| \cdot 10^{14} \rfloor \pmod{256}$.
-2. **Permutación Espacial (Confusión):** Se reordenan los píxeles según $\mathbf{perm} = \operatorname{argsort}(X)$: $P'_i = P[\mathbf{perm}[i]]$.
+2. **Permutación Espacial (Confusión):** Se reordenan los píxeles según $\mathbf{perm} = \mathrm{argsort}(X)$: $P'_i = P[\mathbf{perm}[i]]$.
 3. **Difusión XOR Encadenada:**
-   $$C_i = P'_i \oplus S_i \oplus C_{i-1}, \quad \text{con } C_{-1} = \text{IV} = 105$$
+
+   $$
+   C_i = P'_i \oplus S_i \oplus C_{i-1}, \quad \text{con } C_{-1} = \mathrm{IV} = 105
+   $$
+
 4. **Descifrado Invertible sin Pérdidas:**
-   $$P'_i = C_i \oplus S_i \oplus C_{i-1}, \quad P[\mathbf{perm}[i]] = P'_i \implies \text{MSE} = 0.0$$
+
+   $$
+   P'_i = C_i \oplus S_i \oplus C_{i-1}, \quad P[\mathbf{perm}[i]] = P'_i \implies \mathrm{MSE} = 0.0
+   $$
 
 ---
 
@@ -110,7 +125,7 @@ Resultados obtenidos sobre imagen estándar de $256 \times 256$ píxeles:
 ## 5. Estructura del Repositorio
 
 ```text
-Proyecto-Computacion-Cientifica/
+tent-map-image-encryption/
 ├── data/
 │   └── sample_lena.png                 # Imagen estándar de prueba (256x256)
 ├── docs/
@@ -141,7 +156,7 @@ Proyecto-Computacion-Cientifica/
 │   └── visualizer.py                   # Renderizado y generación de figuras a 300 DPI
 ├── tests/
 │   ├── test_lyapunov.py                # 5 pruebas unitarias de Lyapunov y criptografía
-│   └── test_bifurcation.py             # 5 pruebas unitarias de atractor y bifurcación
+│   └── test_bifurcation.py             # 4 pruebas unitarias de atractor y bifurcación
 ├── standalone_bifurcation.py           # Script directo interactivo del diagrama de bifurcación
 ├── run_experiments.py                  # Script principal con interfaz CLI
 ├── requirements.txt                    # Dependencias del proyecto
